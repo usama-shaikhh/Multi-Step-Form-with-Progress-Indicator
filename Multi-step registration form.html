@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Workshop registration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#E9EFEE;--card:#fff;--ink:#11252B;--muted:#5B6F74;--line:#CBD7D6;--accent:#0B6E6E;--on-accent:#fff;--err:#B3261E;--soft:#F2F6F6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1719;--card:#13242A;--ink:#E6F0EF;--muted:#93AAAD;--line:#284046;--accent:#4FC3B8;--on-accent:#06201E;--err:#FF8A80;--soft:#1A2F36;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0C1719;--card:#13242A;--ink:#E6F0EF;--muted:#93AAAD;--line:#284046;--accent:#4FC3B8;--on-accent:#06201E;--err:#FF8A80;--soft:#1A2F36;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif}
+.shell{max-width:560px;margin:0 auto;padding:28px 16px 40px}
+h1{font-size:1.75rem;line-height:1.15;margin:0 0 6px;letter-spacing:-.02em}
+.lede{margin:0 0 22px;color:var(--muted)}
+.progress{margin-bottom:18px}
+.meta{display:flex;justify-content:space-between;font-size:.875rem;color:var(--muted);margin-bottom:8px}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+#fill{display:block;height:100%;width:6%;background:var(--accent);border-radius:99px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;list-style:none;padding:0;margin:10px 0 0}
+.steps button{all:unset;display:block;width:100%;text-align:center;font-size:.8125rem;color:var(--muted);padding:6px 0;border-bottom:2px solid transparent;cursor:default}
+.steps li.done button{color:var(--ink);cursor:pointer;border-color:var(--accent)}
+.steps li.current button{color:var(--ink);font-weight:700;border-color:var(--ink)}
+.steps button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 20px;overflow:hidden}
+.panel h2{font-size:1.25rem;margin:0 0 4px;outline:none}
+.panel .sub{margin:0 0 18px;color:var(--muted);font-size:.9375rem}
+.in-next{animation:inNext .38s cubic-bezier(.2,.8,.2,1)}
+.in-prev{animation:inPrev .38s cubic-bezier(.2,.8,.2,1)}
+@keyframes inNext{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:none}}
+@keyframes inPrev{from{opacity:0;transform:translateX(-36px)}to{opacity:1;transform:none}}
+.field{margin-bottom:16px}
+.field>label,.field>.lbl{display:block;font-weight:500;margin-bottom:6px;font-size:.9375rem}
+.opt{color:var(--muted);font-weight:400}
+input[type=text],input[type=email],input[type=tel],input[type=password],select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--soft);border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;transition:border-color .2s,box-shadow .2s}
+textarea{resize:vertical;min-height:84px}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 30%,transparent)}
+.invalid input,.invalid select,.invalid textarea{border-color:var(--err)}
+.err{color:var(--err);font-size:.875rem;margin:6px 0 0;min-height:0}
+.err:empty{display:none}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choices label{position:relative}
+.choices input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.choices span{display:inline-block;padding:8px 14px;border:1.5px solid var(--line);border-radius:99px;background:var(--soft);font-size:.9375rem;transition:background .2s,border-color .2s,color .2s}
+.choices input:checked+span{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.choices input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.invalid .choices span{border-color:var(--err)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+button.btn{font:inherit;font-weight:700;border-radius:10px;padding:12px 20px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;transition:transform .12s,background .2s}
+button.btn:active{transform:scale(.97)}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);margin-left:auto}
+button.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#back{visibility:visible}
+#back.off{visibility:hidden}
+.group{border-top:1px solid var(--line);padding:12px 0}
+.group:first-of-type{border-top:0}
+.ghead{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.ghead strong{font-size:.9375rem}
+.link{all:unset;color:var(--accent);font-size:.875rem;font-weight:500;cursor:pointer;text-decoration:underline}
+.link:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:.9375rem}
+dt{color:var(--muted)}
+dd{margin:0;word-break:break-word}
+.banner{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.875rem;margin-bottom:16px}
+.foot{display:flex;justify-content:space-between;gap:10px;margin-top:14px;font-size:.8125rem;color:var(--muted)}
+.foot .link{color:var(--muted)}
+.done{text-align:center;padding:12px 0}
+.tick{width:56px;height:56px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;margin:0 auto 12px;animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+  <h1>Join the workshop</h1>
+  <p class="lede">Four short steps. Your progress saves automatically.</p>
+
+  <div class="progress">
+    <div class="meta"><span id="stepText">Step 1 of 4</span><span id="pctText">0% complete</span></div>
+    <div class="bar" role="progressbar" aria-label="Form progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="pbar"><span id="fill"></span></div>
+    <ol class="steps" id="stepList">
+      <li><button type="button" data-go="0">You</button></li>
+      <li><button type="button" data-go="1">Account</button></li>
+      <li><button type="button" data-go="2">Interests</button></li>
+      <li><button type="button" data-go="3">Review</button></li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <form id="form" novalidate autocomplete="off">
+      <div class="banner" id="banner" hidden></div>
+
+      <section class="panel" aria-labelledby="h0">
+        <h2 id="h0" tabindex="-1">About you</h2>
+        <p class="sub">We use this to confirm your seat.</p>
+        <div class="field" data-field="name"><label for="name">Full name</label><input id="name" name="name" type="text" autocomplete="name"><p class="err" role="alert"></p></div>
+        <div class="field" data-field="email"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email"><p class="err" role="alert"></p></div>
+        <div class="field" data-field="phone"><label for="phone">Phone <span class="opt">(optional)</span></label><input id="phone" name="phone" type="tel" autocomplete="tel"><p class="err" role="alert"></p></div>
+      </section>
+
+      <section class="panel" aria-labelledby="h1">
+        <h2 id="h1" tabindex="-1">Create your account</h2>
+        <p class="sub">Passwords are never saved in your draft.</p>
+        <div class="field" data-field="username"><label for="username">Username</label><input id="username" name="username" type="text" autocomplete="off" autocapitalize="none"><p class="err" role="alert"></p></div>
+        <div class="field" data-field="password"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="new-password"><p class="err" role="alert"></p></div>
+        <div class="field" data-field="confirm"><label for="confirm">Confirm password</label><input id="confirm" name="confirm" type="password" autocomplete="new-password"><p class="err" role="alert"></p></div>
+      </section>
+
+      <section class="panel" aria-labelledby="h2">
+        <h2 id="h2" tabindex="-1">Your interests</h2>
+        <p class="sub">Help us place you in the right sessions.</p>
+        <div class="field" data-field="role"><label for="role">Role</label>
+          <select id="role" name="role"><option value="">Choose one</option><option>Student</option><option>Designer</option><option>Developer</option><option>Product manager</option><option>Other</option></select><p class="err" role="alert"></p></div>
+        <div class="field" data-field="level"><span class="lbl" id="lvl">Experience level</span>
+          <div class="choices" role="radiogroup" aria-labelledby="lvl">
+            <label><input type="radio" name="level" value="Beginner"><span>Beginner</span></label>
+            <label><input type="radio" name="level" value="Intermediate"><span>Intermediate</span></label>
+            <label><input type="radio" name="level" value="Advanced"><span>Advanced</span></label>
+          </div><p class="err" role="alert"></p></div>
+        <div class="field" data-field="interests"><span class="lbl" id="int">Topics <span class="opt">(pick at least one)</span></span>
+          <div class="choices" role="group" aria-labelledby="int">
+            <label><input type="checkbox" name="interests" value="HTML and CSS"><span>HTML and CSS</span></label>
+            <label><input type="checkbox" name="interests" value="JavaScript"><span>JavaScript</span></label>
+            <label><input type="checkbox" name="interests" value="Accessibility"><span>Accessibility</span></label>
+            <label><input type="checkbox" name="interests" value="Animation"><span>Animation</span></label>
+          </div><p class="err" role="alert"></p></div>
+        <div class="field" data-field="notes"><label for="notes">Anything we should know? <span class="opt">(optional)</span></label><textarea id="notes" name="notes" maxlength="300"></textarea><p class="err" role="alert"></p></div>
+      </section>
+
+      <section class="panel" aria-labelledby="h3">
+        <h2 id="h3" tabindex="-1">Review and submit</h2>
+        <p class="sub">Check your details. Select Edit to change anything.</p>
+        <div id="summary"></div>
+      </section>
+
+      <div class="nav">
+        <button type="button" class="btn" id="back">Back</button>
+        <button type="submit" class="btn primary" id="next">Continue</button>
+      </div>
+    </form>
+
+    <div class="done" id="done" hidden>
+      <div class="tick" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></div>
+      <h2 id="doneTitle" tabindex="-1" style="margin:0 0 6px">You’re registered</h2>
+      <p class="sub" id="doneText"></p>
+      <button type="button" class="btn" id="again">Start a new registration</button>
+    </div>
+  </div>
+
+  <div class="foot"><span id="saved" aria-live="polite">Draft not saved yet</span><button type="button" class="link" id="clear">Clear draft</button></div>
+</main>
+
+<script>
+(function(){
+  var KEY='workshop-form-v1', LAST=3, TOTAL=4, step=0;
+  var form=document.getElementById('form');
+  var panels=[].slice.call(document.querySelectorAll('.panel'));
+  var fields=[['name','email','phone'],['username','password','confirm'],['role','level','interests']];
+  var names=['name','email','phone','username','role','level','interests','notes'];
+  var $=function(id){return document.getElementById(id)};
+  function all(sel){return [].slice.call(document.querySelectorAll(sel))}
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+
+  function val(n){
+    if(n==='level'){var r=form.querySelector('[name=level]:checked');return r?r.value:''}
+    if(n==='interests'){return all('[name=interests]:checked').map(function(e){return e.value})}
+    return form.elements[n].value;
+  }
+  var rules={
+    name:function(v){return v.trim().length<2?'Enter your full name.':''},
+    email:function(v){return /^\S+@\S+\.\S+$/.test(v.trim())?'':'Enter a valid email, like name@example.com.'},
+    phone:function(v){return !v.trim()||/^[+\d][\d\s().-]{6,}$/.test(v.trim())?'':'Use digits, spaces, or + only (at least 7 digits).'},
+    username:function(v){return /^[a-z0-9_]{4,}$/i.test(v)?'':'Use 4 or more letters, numbers, or underscores.'},
+    password:function(v){return v.length>=8?'':'Use at least 8 characters.'},
+    confirm:function(v){return !v?'Re-enter your password.':(v!==val('password')?'Passwords do not match.':'')},
+    role:function(v){return v?'':'Choose your role.'},
+    level:function(v){return v?'':'Select an experience level.'},
+    interests:function(v){return v.length?'':'Pick at least one topic.'}
+  };
+  function setErr(n,m){
+    var w=document.querySelector('[data-field='+n+']'); if(!w)return;
+    w.classList.toggle('invalid',!!m);
+    w.querySelector('.err').textContent=m||'';
+    [].forEach.call(w.querySelectorAll('input,select,textarea'),function(e){e.setAttribute('aria-invalid',m?'true':'false')});
+  }
+  function validate(i){
+    var ok=true,first=null;
+    fields[i].forEach(function(n){
+      var m=rules[n](val(n)); setErr(n,m);
+      if(m&&ok){ok=false;first=n}
+    });
+    if(!ok){var el=document.querySelector('[data-field='+first+'] input, [data-field='+first+'] select'); if(el)el.focus()}
+    return ok;
+  }
+
+  /* autosave (passwords are never stored) */
+  var timer;
+  function save(){
+    try{
+      var d={};names.forEach(function(n){d[n]=val(n)});
+      localStorage.setItem(KEY,JSON.stringify({step:step,data:d}));
+      $('saved').textContent='Draft saved at '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+    }catch(e){$('saved').textContent='Autosave is unavailable in this browser.'}
+  }
+  function queueSave(){clearTimeout(timer);timer=setTimeout(save,300)}
+  function restore(){
+    try{
+      var raw=localStorage.getItem(KEY); if(!raw)return;
+      var s=JSON.parse(raw),d=s.data||{};
+      names.forEach(function(n){
+        if(d[n]==null)return;
+        if(n==='level'){all('[name=level]').forEach(function(r){r.checked=r.value===d[n]})}
+        else if(n==='interests'){all('[name=interests]').forEach(function(c){c.checked=d[n].indexOf(c.value)>-1})}
+        else form.elements[n].value=d[n];
+      });
+      step=Math.min(Math.max(+s.step||0,0),LAST);
+      var msg='Welcome back. We restored your draft.';
+      if(step>1){step=1;msg+=' For your security, please enter your password again.'}
+      if(step>0||d.name){$('banner').textContent=msg;$('banner').hidden=false}
+      $('saved').textContent='Draft restored';
+    }catch(e){}
+  }
+
+  /* summary */
+  function row(k,v){return '<dt>'+esc(k)+'</dt><dd>'+(v?esc(v):'<span style="color:var(--muted)">Not provided</span>')+'</dd>'}
+  function group(title,go,rows){return '<div class="group"><div class="ghead"><strong>'+title+'</strong><button type="button" class="link" data-go="'+go+'">Edit</button></div><dl>'+rows+'</dl></div>'}
+  function summary(){
+    $('summary').innerHTML=
+      group('About you',0,row('Name',val('name').trim())+row('Email',val('email').trim())+row('Phone',val('phone').trim()))+
+      group('Account',1,row('Username',val('username'))+row('Password',new Array(val('password').length+1).join('•')))+
+      group('Interests',2,row('Role',val('role'))+row('Level',val('level'))+row('Topics',val('interests').join(', '))+row('Notes',val('notes').trim()));
+  }
+
+  /* navigation + rendering */
+  function render(dir){
+    panels.forEach(function(p,i){
+      p.hidden=i!==step; p.classList.remove('in-next','in-prev');
+      if(i===step&&dir)p.classList.add(dir>0?'in-next':'in-prev');
+    });
+    var pct=Math.round(step/TOTAL*100);
+    $('fill').style.width=Math.max(pct,6)+'%';
+    $('pbar').setAttribute('aria-valuenow',pct);
+    $('stepText').textContent='Step '+(step+1)+' of '+TOTAL;
+    $('pctText').textContent=pct+'% complete';
+    all('#stepList li').forEach(function(li,i){
+      li.classList.toggle('done',i<step); li.classList.toggle('current',i===step);
+      var b=li.firstChild; b.disabled=i>=step; if(i===step)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');
+    });
+    $('back').classList.toggle('off',step===0);
+    $('back').tabIndex=step===0?-1:0;
+    $('next').textContent=step===LAST?'Submit registration':(step===LAST-1?'Review':'Continue');
+    if(step===LAST)summary();
+    if(dir){$('banner').hidden=true;$('h'+step).focus({preventScroll:true})}
+    save();
+  }
+  function go(n){var old=step;step=n;render(n>old?1:-1)}
+
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(step<LAST){if(validate(step)){step++;render(1)}return}
+    for(var i=0;i<fields.length;i++){
+      if(!validate(i)){
+        $('banner').textContent='Please fix the highlighted fields before submitting.';$('banner').hidden=false;
+        step=i;render(-1);validate(i);return;
+      }
+    }
+    finish();
+  });
+  $('back').addEventListener('click',function(){if(step>0){step--;render(-1)}});
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-go]'); if(!b||b.disabled)return;
+    go(+b.dataset.go);
+  });
+  form.addEventListener('input',function(e){
+    var w=e.target.closest('[data-field]');
+    if(w&&w.classList.contains('invalid'))setErr(w.dataset.field,'');
+    queueSave();
+  });
+  form.addEventListener('change',function(e){
+    var w=e.target.closest('[data-field]');
+    if(w&&w.classList.contains('invalid'))setErr(w.dataset.field,'');
+    queueSave();
+  });
+
+  function finish(){
+    try{localStorage.removeItem(KEY)}catch(e){}
+    $('fill').style.width='100%';$('pbar').setAttribute('aria-valuenow',100);
+    $('stepText').textContent='All steps complete';$('pctText').textContent='100% complete';
+    all('#stepList li').forEach(function(li){li.className='done';li.firstChild.disabled=true});
+    form.hidden=true;$('done').hidden=false;
+    $('doneText').textContent='Thanks, '+val('name').trim().split(/\s+/)[0]+'. We sent a confirmation to '+val('email').trim()+'.';
+    $('saved').textContent='Draft cleared after submission';
+    $('doneTitle').focus({preventScroll:true});
+  }
+  function reset(){
+    clearTimeout(timer);form.reset();
+    all('[data-field]').forEach(function(w){setErr(w.dataset.field,'')});
+    try{localStorage.removeItem(KEY)}catch(e){}
+    step=0;form.hidden=false;$('done').hidden=true;$('banner').hidden=true;
+    render(0);$('saved').textContent='Draft cleared';
+  }
+  $('again').addEventListener('click',reset);
+  $('clear').addEventListener('click',reset);
+
+  restore();
+  render(0);
+})();
+</script>
+</body>
+</html>
